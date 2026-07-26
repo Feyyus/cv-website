@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { content } from "@/lib/content";
+import { TagList } from "@/components/tag-list";
 
 export function generateStaticParams() {
   return content.projects.map((project) => ({ slug: project.slug }));
@@ -29,16 +30,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
       <p className="max-w-xl leading-relaxed text-zinc-700 dark:text-zinc-300">
         {project.description}
       </p>
-      <ul className="flex flex-wrap gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-        {project.stack.map((tech) => (
-          <li
-            key={tech}
-            className="rounded-full border border-black/10 px-2 py-0.5 dark:border-white/10"
-          >
-            {tech}
-          </li>
-        ))}
-      </ul>
+      <TagList items={project.stack} />
     </div>
   );
 }

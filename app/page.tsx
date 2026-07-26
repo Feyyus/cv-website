@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { content } from "@/lib/content";
+import { SectionHeading } from "@/components/section-heading";
+import { ProjectCard } from "@/components/project-card";
 
 export default function Home() {
   const { site, projects } = content;
@@ -31,30 +33,9 @@ export default function Home() {
       </section>
 
       <section className="flex flex-col gap-4">
-        <h2 className="text-sm font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-          Проект
-        </h2>
+        <SectionHeading>Проект</SectionHeading>
         {projects.map((project) => (
-          <Link
-            key={project.slug}
-            href={`/projects/${project.slug}`}
-            className="group flex flex-col gap-2 rounded-xl border border-black/10 p-6 transition-colors hover:bg-black/2 dark:border-white/10 dark:hover:bg-white/4"
-          >
-            <h3 className="text-xl font-semibold group-hover:underline">
-              {project.title}
-            </h3>
-            <p className="text-zinc-600 dark:text-zinc-400">{project.summary}</p>
-            <ul className="flex flex-wrap gap-2 pt-2 text-xs text-zinc-500 dark:text-zinc-400">
-              {project.stack.map((tech) => (
-                <li
-                  key={tech}
-                  className="rounded-full border border-black/10 px-2 py-0.5 dark:border-white/10"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </Link>
+          <ProjectCard key={project.slug} project={project} headingLevel="h3" />
         ))}
       </section>
     </div>

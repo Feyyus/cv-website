@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { content } from "@/lib/content";
+import { SectionHeading } from "@/components/section-heading";
+import { TagList } from "@/components/tag-list";
 
 export const metadata: Metadata = {
   title: "Обо мне",
@@ -19,22 +21,13 @@ export default function AboutPage() {
       </section>
 
       <section className="flex flex-col gap-4">
-        <h2 className="text-sm font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-          Навыки
-        </h2>
+        <SectionHeading>Навыки</SectionHeading>
         <dl className="grid gap-4 sm:grid-cols-2">
           {Object.entries(skills).map(([category, items]) => (
             <div key={category}>
               <dt className="mb-1 font-medium">{category}</dt>
-              <dd className="flex flex-wrap gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-                {items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-black/10 px-2 py-0.5 dark:border-white/10"
-                  >
-                    {item}
-                  </span>
-                ))}
+              <dd>
+                <TagList items={items} />
               </dd>
             </div>
           ))}
@@ -42,9 +35,7 @@ export default function AboutPage() {
       </section>
 
       <section className="flex flex-col gap-6">
-        <h2 className="text-sm font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-          Опыт
-        </h2>
+        <SectionHeading>Опыт</SectionHeading>
         {experience.map((job) => (
           <div key={`${job.company}-${job.period}`} className="flex flex-col gap-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -60,24 +51,13 @@ export default function AboutPage() {
                 <li key={bullet}>{bullet}</li>
               ))}
             </ul>
-            <ul className="flex flex-wrap gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-              {job.stack.map((tech) => (
-                <li
-                  key={tech}
-                  className="rounded-full border border-black/10 px-2 py-0.5 dark:border-white/10"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
+            <TagList items={job.stack} />
           </div>
         ))}
       </section>
 
       <section className="flex flex-col gap-4">
-        <h2 className="text-sm font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-          Образование
-        </h2>
+        <SectionHeading>Образование</SectionHeading>
         {education.map((edu) => (
           <div
             key={edu.school}
