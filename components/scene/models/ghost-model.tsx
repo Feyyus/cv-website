@@ -3,7 +3,7 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { Box3, Group, Vector3 } from "three";
 import { useGLTF } from "@react-three/drei";
-import { useLookAtCursor } from "../hooks/use-look-at-cursor";
+import { useHaunt } from "../hooks/use-haunt";
 
 const FORWARD = new Vector3(0, 0, -1);
 const ORIGIN = new Vector3(0, 0, 0);
@@ -29,7 +29,7 @@ export function GhostModel() {
     scene.position.y = -pivotY;
   }, [scene, pivotY]);
 
-  useLookAtCursor(groupRef);
+  useHaunt(groupRef);
 
   return (
     <group ref={groupRef} position={[0, pivotY, 0]}>

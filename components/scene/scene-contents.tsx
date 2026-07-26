@@ -7,6 +7,7 @@ import { Plane, Raycaster, Vector2, Vector3 } from "three";
 import { pointerState } from "./pointer";
 import { cursorTarget } from "./cursor-target";
 import { GhostModel } from "./models/ghost-model";
+import { PineappleModel, PINEAPPLE_PATH } from "./models/pineapple-model";
 import { ScatteredModel } from "./models/scattered-model";
 import { scatteredModels } from "./positions";
 import { useIsMobile } from "./use-is-mobile";
@@ -20,12 +21,13 @@ export function SceneContents() {
   const isMobile = useIsMobile();
 
   useEffect(() => {
-    // Only preload the 8 ambient models' GPU resources when they'll
+    // Only preload the ambient models' GPU resources when they'll
     // actually be rendered — on mobile they're hidden entirely, so
     // fetching/decoding them anyway would waste bandwidth and GPU memory
     // for nothing, which is a real risk on weaker mobile GPUs.
     if (!isMobile) {
       scatteredModels.forEach((model) => useGLTF.preload(model.path));
+      useGLTF.preload(PINEAPPLE_PATH);
     }
   }, [isMobile]);
 
@@ -38,10 +40,14 @@ export function SceneContents() {
   return (
     <>
       <GhostModel />
-      {!isMobile &&
-        scatteredModels.map((model) => (
-          <ScatteredModel key={model.slug} path={model.path} position={model.position} />
-        ))}
+      {!isMobile && (
+        <>
+          <PineappleModel />
+          {scatteredModels.map((model) => (
+            <ScatteredModel key={model.slug} path={model.path} position={model.position} />
+          ))}
+        </>
+      )}
     </>
   );
 }
